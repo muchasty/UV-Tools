@@ -33,7 +33,7 @@ The tools are in:
 
 ![Lightmap Auto UV: settings dialog and the resulting lightmap UV layout](docs/images/lightmap-auto-uv.png)
 
-- **Lightmap Resolution / Margin [px]**: the margin is computed for the given resolution (e.g. 4 px at 256).
+- **Lightmap Resolution / Margin [px]**: the margin is computed for the given resolution (e.g. 4 px at 1024).
 - **Packing** offers four packers:
   - *Smart UV Project* (default, fastest): uses the unwrap's own packing.
   - *Blender Packer*: repacks by bounding boxes.

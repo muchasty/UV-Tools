@@ -48,7 +48,7 @@ class UVTOOLS_OT_lightmap_auto_uv(bpy.types.Operator):
     bl_options = {'REGISTER', 'UNDO'}
 
     uv_name: StringProperty(name="UV Map Name", default="SmartUV Lightmap")
-    resolution: IntProperty(name="Lightmap Resolution [px]", default=256, min=4, max=65536)
+    resolution: IntProperty(name="Lightmap Resolution [px]", default=1024, min=4, max=65536)
     margin_px: IntProperty(name="Margin [px]", description="Space between UV islands in lightmap pixels",
                            default=4, min=0, max=64)
     angle: FloatProperty(name="Angle Limit", description="Smart UV Project angle limit in degrees",
