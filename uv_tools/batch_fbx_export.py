@@ -12,7 +12,7 @@ from mathutils import Matrix
 from .utils import recall, remember
 
 SETTINGS_KEY = "uv_tools_fbx"
-SETTINGS = ("directory", "apply_transform", "meshes_only", "axis_forward", "axis_up", "smoothing")
+SETTINGS = ("apply_transform", "meshes_only", "axis_forward", "axis_up", "smoothing")
 
 AXES = (('X', "X", ""), ('Y', "Y", ""), ('Z', "Z", ""), ('-X', "-X", ""), ('-Y', "-Y", ""), ('-Z', "-Z", ""))
 
@@ -86,7 +86,8 @@ class UVTOOLS_OT_batch_fbx_export(bpy.types.Operator):
     bl_label = "Batch FBX Export"
     bl_options = {'REGISTER'}
 
-    directory: StringProperty(name="Folder", subtype='DIR_PATH', default="//")
+    directory: StringProperty(name="Export Path", subtype='DIR_PATH', default="", options={'SKIP_SAVE'},
+                              description="Folder for the FBX files (empty: the path set in the Sidebar)")
     selforigin: BoolProperty(name="Self Origin",
                              description="Export each object at its own origin (off: keep positions relative to the world origin)",
                              default=False, options={'SKIP_SAVE'})
@@ -110,6 +111,7 @@ class UVTOOLS_OT_batch_fbx_export(bpy.types.Operator):
 
     def invoke(self, context, event):
         recall(self, context, SETTINGS_KEY)
+        self.directory = context.scene.pea_batch_export_path
         title = "Batch Export – SELF origin" if self.selforigin else "Batch Export – WORLD origin"
         return context.window_manager.invoke_props_dialog(self, title=title, confirm_text="Export", width=380)
 
@@ -133,6 +135,9 @@ class UVTOOLS_OT_batch_fbx_export(bpy.types.Operator):
 
     def execute(self, context):
         remember(self, context, SETTINGS_KEY, SETTINGS)
+        if not self.directory:
+            self.directory = context.scene.pea_batch_export_path
+        context.scene.pea_batch_export_path = self.directory  # same path in the Sidebar and the dialog
         if self.directory.startswith("//") and not bpy.data.filepath:
             self.report({'ERROR'}, "Save the .blend file first or choose an absolute folder")
             return {'CANCELLED'}
@@ -152,3 +157,14 @@ class UVTOOLS_OT_batch_fbx_export(bpy.types.Operator):
 
 
 classes = (UVTOOLS_OT_batch_fbx_export,)
+
+
+def register_props():
+    # old property name kept, so paths saved in existing .blend files are still there
+    bpy.types.Scene.pea_batch_export_path = StringProperty(
+        name="Export Path", description="Folder for the batch-exported FBX files",
+        subtype='DIR_PATH', default="//")
+
+
+def unregister_props():
+    del bpy.types.Scene.pea_batch_export_path

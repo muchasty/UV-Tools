@@ -53,6 +53,7 @@ The tools are in:
 
 ## Batch FBX Export
 
+- **Export Path** is set in the Sidebar (Export tab) and in the dialog; both show the same path, stored in the .blend file.
 - Two buttons: **Batch Export WORLD origin** keeps scene positions; **Batch Export SELF origin** exports every object at its own origin.
 - **Apply Rotation & Scale** bakes them into the exported mesh only. Nothing changes in the scene.
 - Files are named after the objects.

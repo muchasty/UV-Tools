@@ -249,3 +249,12 @@ def test_legacy_operator_names():
         mod, name = idname.split(".")
         assert hasattr(getattr(bpy.ops, mod), name)
         getattr(getattr(bpy.ops, mod), name).get_rna_type()
+
+
+def test_fbx_export_uses_sidebar_path():
+    a = cube("Box")
+    select(a, active=a)
+    with tempfile.TemporaryDirectory() as d:
+        bpy.context.scene.pea_batch_export_path = d
+        assert bpy.ops.pea.batch_export(selforigin=True) == {'FINISHED'}
+        assert os.listdir(d) == ["Box.fbx"]

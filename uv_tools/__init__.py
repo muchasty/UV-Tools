@@ -37,6 +37,7 @@ class UVTOOLS_PT_export(bpy.types.Panel):
     bl_category = "Export"
 
     def draw(self, context):
+        self.layout.prop(context.scene, "pea_batch_export_path")
         col = self.layout.column(align=True)
         col.operator("pea.batch_export", text="Batch Export WORLD origin", icon='WORLD').selforigin = False
         col.operator("pea.batch_export", text="Batch Export SELF origin", icon='OBJECT_DATA').selforigin = True
@@ -84,6 +85,7 @@ _menus = (
 
 
 def register():
+    batch_fbx_export.register_props()
     for cls in _classes:
         bpy.utils.register_class(cls)
     for menu, fn in _menus:
@@ -95,3 +97,4 @@ def unregister():
         menu.remove(fn)
     for cls in reversed(_classes):
         bpy.utils.unregister_class(cls)
+    batch_fbx_export.unregister_props()
