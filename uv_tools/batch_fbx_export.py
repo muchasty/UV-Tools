@@ -1,10 +1,7 @@
-# SPDX-FileCopyrightText: Patrick Jezek (original batch exporter)
+# SPDX-FileCopyrightText: Patrick Jezek
 # SPDX-FileCopyrightText: 2018-2026 Tomasz Muszynski
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Batch FBX Export: one FBX file per selected object, without changing the scene.
-
-Based on the batch exporter by Patrick Jezek; rework by Tomasz Muszynski.
-"""
+"""Batch FBX Export: one FBX file per selected object, without changing the scene."""
 
 import os
 

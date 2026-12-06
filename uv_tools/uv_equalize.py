@@ -1,11 +1,8 @@
-# SPDX-FileCopyrightText: 2014-2015 Jakub Uhlik (original UV Equalize)
+# SPDX-FileCopyrightText: 2014-2015 Jakub Uhlik
 # SPDX-FileCopyrightText: 2018-2026 Tomasz Muszynski
 # SPDX-License-Identifier: GPL-3.0-or-later
 """UV Equalize: give selected objects the same UV scale - a real-world one (1 UV tile = N meters)
-or the one of the active object.
-
-Original add-on by Jakub Uhlik (GPL-2.0-or-later); Blender 2.80+ port and rework by Tomasz Muszynski.
-"""
+or the one of the active object."""
 
 from math import sqrt
 
@@ -72,7 +69,7 @@ class UVTOOLS_OT_uv_equalize(bpy.types.Operator):
 
     mode: EnumProperty(name="Scale To", items=(
         ('METRIC', "Real-World Size", "One UV tile = Tile Size in meters, on every selected object"),
-        ('ACTIVE', "Active Object", "UV scale of the active object (as in the original add-on)"),
+        ('ACTIVE', "Active Object", "Match the UV scale of the active object"),
         ('AVERAGE', "Average", "Average UV scale of all selected objects"),
     ), default='METRIC')
     size: FloatProperty(name="Tile Size [m]", description="Real-world size of one UV tile (0-1)",

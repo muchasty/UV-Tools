@@ -78,13 +78,8 @@ python -m pytest tests
 python tools/build.py        # -> dist/uv_tools-<version>.zip
 ```
 
-## Credits and license
+## Authors and license
 
-GPL-3.0-or-later (see [LICENSE](LICENSE)).
+Tomasz Muszyński, Jakub Uhlik, Alexander Milovsky, Patrick Jezek.
 
-- Lightmap Auto UV and the rework of all tools: Tomasz Muszyński.
-- Sure UVW Map: original by Alexander Milovsky.
-- UV Equalize: original by Jakub Uhlik (GPL-2.0-or-later).
-- Batch FBX Export: based on the exporter by Patrick Jezek.
-
-The credits are also shown in **Preferences > Add-ons > UV Tools**.
+GPL-3.0-or-later (see [LICENSE](LICENSE)). UV Equalize is based on code released under GPL-2.0-or-later.

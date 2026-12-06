@@ -42,12 +42,7 @@ class UVTOOLS_PT_export(bpy.types.Panel):
         col.operator("pea.batch_export", text="Batch Export SELF origin", icon='OBJECT_DATA').selforigin = True
 
 
-CREDITS = (
-    ("Lightmap Auto UV", "Tomasz Muszyński"),
-    ("Sure UVW Map", "Alexander Milovsky (original), Tomasz Muszyński (port and rework)"),
-    ("UV Equalize", "Jakub Uhlik (original), Tomasz Muszyński (port and rework)"),
-    ("Batch FBX Export", "Patrick Jezek (original), Tomasz Muszyński (rework)"),
-)
+AUTHORS = ("Tomasz Muszyński", "Jakub Uhlik", "Alexander Milovsky", "Patrick Jezek")
 
 
 class UVTOOLS_preferences(bpy.types.AddonPreferences):
@@ -55,11 +50,9 @@ class UVTOOLS_preferences(bpy.types.AddonPreferences):
 
     def draw(self, context):
         box = self.layout.box()
-        box.label(text="Credits", icon='COMMUNITY')
-        for tool, authors in CREDITS:
-            split = box.split(factor=0.3)
-            split.label(text=tool)
-            split.label(text=authors)
+        box.label(text="Authors", icon='COMMUNITY')
+        for name in AUTHORS:
+            box.label(text=name)
 
 
 def menu_uv(self, context):

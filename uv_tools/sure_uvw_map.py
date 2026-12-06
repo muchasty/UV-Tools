@@ -1,10 +1,7 @@
-# SPDX-FileCopyrightText: Alexander Milovsky (original Sure UVW Map)
+# SPDX-FileCopyrightText: Alexander Milovsky
 # SPDX-FileCopyrightText: 2018-2026 Tomasz Muszynski
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Sure UVW Map: box and best-planar projection with a real-world scale (1 UV tile = N meters).
-
-Original mapping math by Alexander Milovsky; Blender 2.80+ port and rework by Tomasz Muszynski.
-"""
+"""Sure UVW Map: box and best-planar projection with a real-world scale (1 UV tile = N meters)."""
 
 from math import cos, radians, sin
 
