@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Tomasz Muszynski
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Helpers shared by the UV Tools operators."""
 
@@ -28,9 +29,12 @@ def preserved_selection(context):
     active = view_layer.objects.active
     mode = active.mode if active else 'OBJECT'
     selected = [o for o in context.selected_objects]
+    state = {"keep": False}  # set state["keep"] = True to leave mode/selection as they are
     try:
-        yield
+        yield state
     finally:
+        if state["keep"]:
+            return
         if context.object and context.object.mode != 'OBJECT':
             bpy.ops.object.mode_set(mode='OBJECT')
         for o in view_layer.objects:

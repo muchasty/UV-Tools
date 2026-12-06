@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2018-2026 Tomasz Muszynski
+# SPDX-FileCopyrightText: 2014-2015 Jakub Uhlik
+# SPDX-FileCopyrightText: Alexander Milovsky
+# SPDX-FileCopyrightText: Patrick Jezek
 # SPDX-License-Identifier: GPL-3.0-or-later
 """UV Tools: Lightmap Auto UV, Sure UVW Map, UV Equalize and Batch FBX Export."""
 
@@ -17,12 +21,12 @@ class UVTOOLS_PT_uv(bpy.types.Panel):
 
     def draw(self, context):
         col = self.layout.column(align=True)
-        col.operator("uv_tools.lightmap_auto_uv", icon='LIGHT_SUN')
+        col.operator("object.auto_lightmap", icon='LIGHT_SUN')
         col.separator()
-        col.operator("uv_tools.sure_uvw_map", text="Box Map", icon='MESH_CUBE').mode = 'BOX'
-        col.operator("uv_tools.sure_uvw_map", text="Best Planar Map", icon='MESH_PLANE').mode = 'PLANAR'
+        col.operator("object.sureuvw_operator", text="Box Map", icon='MESH_CUBE').action = 'box'
+        col.operator("object.sureuvw_operator", text="Best Planar Map", icon='MESH_PLANE').action = 'bestplanar'
         col.separator()
-        col.operator("uv_tools.uv_equalize", icon='FULLSCREEN_EXIT')
+        col.operator("uv.uv_equalize", icon='FULLSCREEN_EXIT')
 
 
 class UVTOOLS_PT_export(bpy.types.Panel):
@@ -33,28 +37,51 @@ class UVTOOLS_PT_export(bpy.types.Panel):
     bl_category = "Export"
 
     def draw(self, context):
-        self.layout.operator("uv_tools.batch_fbx_export", text="Batch FBX Export…", icon='EXPORT')
+        col = self.layout.column(align=True)
+        col.operator("pea.batch_export", text="Batch Export WORLD origin", icon='WORLD').selforigin = False
+        col.operator("pea.batch_export", text="Batch Export SELF origin", icon='OBJECT_DATA').selforigin = True
+
+
+CREDITS = (
+    ("Lightmap Auto UV", "Tomasz Muszyński"),
+    ("Sure UVW Map", "Alexander Milovsky (original), Tomasz Muszyński (port and rework)"),
+    ("UV Equalize", "Jakub Uhlik (original), Tomasz Muszyński (port and rework)"),
+    ("Batch FBX Export", "Patrick Jezek (original), Tomasz Muszyński (rework)"),
+)
+
+
+class UVTOOLS_preferences(bpy.types.AddonPreferences):
+    bl_idname = __package__
+
+    def draw(self, context):
+        box = self.layout.box()
+        box.label(text="Credits", icon='COMMUNITY')
+        for tool, authors in CREDITS:
+            split = box.split(factor=0.3)
+            split.label(text=tool)
+            split.label(text=authors)
 
 
 def menu_uv(self, context):
     lay = self.layout
     lay.separator()
-    lay.operator("uv_tools.lightmap_auto_uv", text="Lightmap Auto UV…")
-    lay.operator("uv_tools.sure_uvw_map", text="Sure UVW Box Map…").mode = 'BOX'
-    lay.operator("uv_tools.sure_uvw_map", text="Sure UVW Best Planar…").mode = 'PLANAR'
-    lay.operator("uv_tools.uv_equalize", text="UV Equalize…")
+    lay.operator("object.auto_lightmap", text="Lightmap Auto UV…")
+    lay.operator("object.sureuvw_operator", text="Sure UVW Box Map…").action = 'box'
+    lay.operator("object.sureuvw_operator", text="Sure UVW Best Planar…").action = 'bestplanar'
+    lay.operator("uv.uv_equalize", text="UV Equalize…")
 
 
 def menu_object(self, context):
     self.layout.separator()
-    self.layout.operator("uv_tools.uv_equalize", text="UV Equalize…")
+    self.layout.operator("uv.uv_equalize", text="UV Equalize…")
 
 
 def menu_export(self, context):
-    self.layout.operator("uv_tools.batch_fbx_export", text="Batch FBX (one file per object)")
+    self.layout.operator("pea.batch_export", text="Batch FBX – WORLD origin").selforigin = False
+    self.layout.operator("pea.batch_export", text="Batch FBX – SELF origin").selforigin = True
 
 
-_classes = [c for m in _modules for c in m.classes] + [UVTOOLS_PT_uv, UVTOOLS_PT_export]
+_classes = [c for m in _modules for c in m.classes] + [UVTOOLS_PT_uv, UVTOOLS_PT_export, UVTOOLS_preferences]
 _menus = (
     (bpy.types.VIEW3D_MT_uv_map, menu_uv),
     (bpy.types.IMAGE_MT_uvs, menu_uv),

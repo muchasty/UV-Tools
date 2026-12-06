@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Alexander Milovsky (original Sure UVW Map)
+# SPDX-FileCopyrightText: 2018-2026 Tomasz Muszynski
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Sure UVW Map: box and best-planar projection with a real-world scale (1 UV tile = N meters).
 
@@ -116,14 +118,14 @@ def best_planar_map(obj, op, only_selected, unit):
 class UVTOOLS_OT_sure_uvw_map(bpy.types.Operator):
     """Box or best-planar UV projection with a real-world scale (one UV tile = Tile Size in meters)"""
 
-    bl_idname = "uv_tools.sure_uvw_map"
+    bl_idname = "object.sureuvw_operator"  # old name kept: quick favorites / keymaps
     bl_label = "Sure UVW Map"
     bl_options = {'REGISTER', 'UNDO'}
 
-    mode: EnumProperty(name="Projection", items=(
-        ('BOX', "Box", "Project each face along its dominant world axis"),
-        ('PLANAR', "Best Planar", "Project along the average normal of the (selected) faces"),
-    ), default='BOX')
+    action: EnumProperty(name="Projection", items=(
+        ('box', "Box", "Project each face along its dominant world axis"),
+        ('bestplanar', "Best Planar", "Project along the average normal of the (selected) faces"),
+    ), default='box')
     size: FloatProperty(name="Tile Size [m]", description="Real-world size of one UV tile (0-1)",
                         default=1.0, min=0.0001, soft_max=100.0, precision=4)
     use_world: BoolProperty(name="World Space",
@@ -145,19 +147,19 @@ class UVTOOLS_OT_sure_uvw_map(bpy.types.Operator):
             context.active_object is not None and context.active_object.type == 'MESH')
 
     def invoke(self, context, event):
-        mode = self.mode
+        action = self.action
         recall(self, context, SETTINGS_KEY)
-        self.mode = mode
-        label = "Box Map" if self.mode == 'BOX' else "Planar Map"
+        self.action = action
+        label = "Box Map" if self.action == 'box' else "Planar Map"
         return context.window_manager.invoke_props_dialog(self, confirm_text=label, width=340)
 
     def draw(self, context):
         lay = self.layout
         lay.use_property_split = True
-        lay.prop(self, "mode")
+        lay.prop(self, "action")
         lay.prop(self, "size")
         lay.prop(self, "use_world")
-        if self.mode == 'BOX':
+        if self.action == 'box':
             lay.prop(self, "rot")
             lay.prop(self, "offset")
         else:
@@ -177,7 +179,7 @@ class UVTOOLS_OT_sure_uvw_map(bpy.types.Operator):
         unit = unit_scale(context)
         count = 0
         for obj in meshes:
-            if self.mode == 'BOX':
+            if self.action == 'box':
                 box_map(obj, self, edit, unit)
                 count += 1
             elif best_planar_map(obj, self, edit, unit):

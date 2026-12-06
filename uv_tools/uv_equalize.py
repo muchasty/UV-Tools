@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2014-2015 Jakub Uhlik (original UV Equalize)
+# SPDX-FileCopyrightText: 2018-2026 Tomasz Muszynski
 # SPDX-License-Identifier: GPL-3.0-or-later
 """UV Equalize: give selected objects the same UV scale - a real-world one (1 UV tile = N meters)
 or the one of the active object.
@@ -64,7 +66,7 @@ def scale_uvs(obj, factor):
 class UVTOOLS_OT_uv_equalize(bpy.types.Operator):
     """Give the selected objects the same UV scale: real-world (1 tile = N meters) or the active object's"""
 
-    bl_idname = "uv_tools.uv_equalize"
+    bl_idname = "uv.uv_equalize"  # old name kept: quick favorites / keymaps
     bl_label = "UV Equalize"
     bl_options = {'REGISTER', 'UNDO'}
 

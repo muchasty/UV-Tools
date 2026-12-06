@@ -32,7 +32,7 @@ The tools are in:
   - *Smart UV Project* (default, fastest): uses the unwrap's own packing.
   - *Blender Packer*: repacks by bounding boxes.
   - *Lightmap Pack*: Blender's one-box-per-face packer.
-  - *UVPackmaster*: uses the add-on if it is installed. Otherwise the Blender Packer is used.
+  - *UVPackmaster*: uses the add-on (version 3 or 4) if it is installed. Otherwise the Blender Packer is used.
 - **Replace Existing Lightmap UV**: reuses the UV map with the same name, so the UV channel order does not change.
 - Objects that already have 8 UV maps are skipped and reported.
 
@@ -53,9 +53,20 @@ The tools are in:
 
 ## Batch FBX Export
 
-- **Object Origin** exports every object at the world origin. **World Origin** keeps scene positions.
+- Two buttons: **Batch Export WORLD origin** keeps scene positions; **Batch Export SELF origin** exports every object at its own origin.
 - **Apply Rotation & Scale** bakes them into the exported mesh only. Nothing changes in the scene.
 - Files are named after the objects.
+
+## Quick Favorites and keymaps
+
+The tools keep their original command names, so existing Quick Favorites entries and shortcuts still work:
+
+| Tool | Command |
+|---|---|
+| Lightmap Auto UV | `object.auto_lightmap` |
+| Sure UVW Map | `object.sureuvw_operator` (`action='box'` / `'bestplanar'`) |
+| UV Equalize | `uv.uv_equalize` |
+| Batch FBX Export | `pea.batch_export` (`selforigin=False` / `True`) |
 
 ## Development
 
@@ -75,3 +86,5 @@ GPL-3.0-or-later (see [LICENSE](LICENSE)).
 - Sure UVW Map: original by Alexander Milovsky.
 - UV Equalize: original by Jakub Uhlik (GPL-2.0-or-later).
 - Batch FBX Export: based on the exporter by Patrick Jezek.
+
+The credits are also shown in **Preferences > Add-ons > UV Tools**.

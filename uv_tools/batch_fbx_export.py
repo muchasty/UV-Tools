@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Patrick Jezek (original batch exporter)
+# SPDX-FileCopyrightText: 2018-2026 Tomasz Muszynski
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Batch FBX Export: one FBX file per selected object, without changing the scene.
 
@@ -13,7 +15,7 @@ from mathutils import Matrix
 from .utils import recall, remember
 
 SETTINGS_KEY = "uv_tools_fbx"
-SETTINGS = ("directory", "origin", "apply_transform", "meshes_only", "axis_forward", "axis_up", "smoothing")
+SETTINGS = ("directory", "apply_transform", "meshes_only", "axis_forward", "axis_up", "smoothing")
 
 AXES = (('X', "X", ""), ('Y', "Y", ""), ('Z', "Z", ""), ('-X', "-X", ""), ('-Y', "-Y", ""), ('-Z', "-Z", ""))
 
@@ -23,7 +25,8 @@ def export_objects(context, objs, directory, origin, apply_transform, axis_forwa
     depsgraph = context.evaluated_depsgraph_get()
     coll = context.scene.collection
     view_layer = context.view_layer
-    selected = list(context.selected_objects)
+    selected = set(context.selected_objects)
+    all_objects = list(view_layer.objects)
     active = view_layer.objects.active
     written, used = [], set()
     try:
@@ -71,7 +74,9 @@ def export_objects(context, objs, directory, origin, apply_transform, axis_forwa
                     bpy.data.meshes.remove(me)
                 obj.name = name
     finally:
-        for o in view_layer.objects:
+        # restore from the snapshot: the view layer's object list can be stale right after
+        # the temporary object is removed
+        for o in all_objects:
             o.select_set(o in selected)
         view_layer.objects.active = active
     return written
@@ -80,15 +85,14 @@ def export_objects(context, objs, directory, origin, apply_transform, axis_forwa
 class UVTOOLS_OT_batch_fbx_export(bpy.types.Operator):
     """Export every selected object to its own FBX file (the scene is not modified)"""
 
-    bl_idname = "uv_tools.batch_fbx_export"
+    bl_idname = "pea.batch_export"  # old name kept: quick favorites / keymaps
     bl_label = "Batch FBX Export"
     bl_options = {'REGISTER'}
 
     directory: StringProperty(name="Folder", subtype='DIR_PATH', default="//")
-    origin: EnumProperty(name="Origin", items=(
-        ('WORLD', "World Origin", "Keep object positions relative to the world origin"),
-        ('SELF', "Object Origin", "Each object is exported at the world origin (its own pivot)"),
-    ), default='SELF')
+    selforigin: BoolProperty(name="Self Origin",
+                             description="Export each object at its own origin (off: keep positions relative to the world origin)",
+                             default=False, options={'SKIP_SAVE'})
     apply_transform: BoolProperty(name="Apply Rotation & Scale",
                                   description="Bake rotation and scale into the exported mesh (the scene is not changed)",
                                   default=True)
@@ -109,13 +113,13 @@ class UVTOOLS_OT_batch_fbx_export(bpy.types.Operator):
 
     def invoke(self, context, event):
         recall(self, context, SETTINGS_KEY)
-        return context.window_manager.invoke_props_dialog(self, confirm_text="Export", width=380)
+        title = "Batch Export – SELF origin" if self.selforigin else "Batch Export – WORLD origin"
+        return context.window_manager.invoke_props_dialog(self, title=title, confirm_text="Export", width=380)
 
     def draw(self, context):
         lay = self.layout
         lay.use_property_split = True
         lay.prop(self, "directory")
-        lay.prop(self, "origin")
         lay.prop(self, "apply_transform")
         lay.prop(self, "meshes_only")
         row = lay.row(align=True)
@@ -144,7 +148,7 @@ class UVTOOLS_OT_batch_fbx_export(bpy.types.Operator):
         if not obs:
             self.report({'ERROR'}, "Nothing to export")
             return {'CANCELLED'}
-        written = export_objects(context, obs, directory, self.origin, self.apply_transform,
+        written = export_objects(context, obs, directory, 'SELF' if self.selforigin else 'WORLD', self.apply_transform,
                                  self.axis_forward, self.axis_up, self.smoothing)
         self.report({'INFO'}, f"Exported {len(written)} file(s) to {directory}")
         return {'FINISHED'}

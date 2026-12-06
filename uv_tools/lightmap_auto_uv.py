@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2018-2026 Tomasz Muszynski
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Lightmap Auto UV: a separate, non-overlapping lightmap UV map for every selected mesh."""
 
@@ -24,20 +25,34 @@ def packmaster_version():
 
 
 def pack_with_packmaster(context, ver, resolution, margin_px):
-    """Pack the current UV selection with UVPackmaster (pixel margin)."""
+    """Pack the current UV selection with UVPackmaster (pixel margin).
+
+    Returns the operator result: {'FINISHED'} when packing is done, or
+    {'RUNNING_MODAL'} when UVPackmaster keeps working in the background.
+    """
     props = getattr(context.scene, f"uvpm{ver}_props", None)
     if props is not None:
         for name, value in (("margin", 0.0), ("pixel_margin_enable", True),
                             ("pixel_margin_tex_size", resolution), ("pixel_margin", margin_px)):
             if hasattr(props, name):
-                setattr(props, name, value)
-    getattr(bpy.ops, f"uvpackmaster{ver}").pack(mode_id="pack.single_tile", pack_to_others=False)
+                try:
+                    setattr(props, name, value)
+                except (TypeError, ValueError, AttributeError):
+                    pass
+    ops = getattr(bpy.ops, f"uvpackmaster{ver}")
+    if ver >= 4:
+        # pack_op_type '0' = Pack (selected islands only); mode as in the UVPM "Single Tile" panel
+        try:
+            return ops.pack(mode_id="pack.single_tile", pack_op_type='0')
+        except (TypeError, RuntimeError):
+            return ops.pack(mode_id="__active__", pack_op_type='0')
+    return ops.pack(mode_id="pack.single_tile", pack_to_others=False)
 
 
 class UVTOOLS_OT_lightmap_auto_uv(bpy.types.Operator):
     """Create a lightmap UV map (smart unwrap + packing with pixel margin) on every selected mesh"""
 
-    bl_idname = "uv_tools.lightmap_auto_uv"
+    bl_idname = "object.auto_lightmap"  # old name kept: quick favorites / keymaps
     bl_label = "Lightmap Auto UV"
     bl_options = {'REGISTER', 'UNDO'}
 
@@ -107,7 +122,8 @@ class UVTOOLS_OT_lightmap_auto_uv(bpy.types.Operator):
             packer = 'BLENDER'
 
         done, skipped = [], []
-        with preserved_selection(context):
+        background = None
+        with preserved_selection(context) as state:
             for obj in meshes:
                 isolate(context, obj)
                 me = obj.data
@@ -138,14 +154,30 @@ class UVTOOLS_OT_lightmap_auto_uv(bpy.types.Operator):
                                              PREF_MARGIN_DIV=max(margin, 0.001))
                 elif packer == 'UVPM':
                     try:
-                        pack_with_packmaster(context, pm_ver, self.resolution, self.margin_px)
+                        result = pack_with_packmaster(context, pm_ver, self.resolution, self.margin_px)
                     except Exception as err:  # noqa: BLE001 - third-party add-on
+                        result = set()
                         self.report({'WARNING'}, f"UVPackmaster failed ({err}), Smart UV Project packing kept")
+                    if 'RUNNING_MODAL' in result:
+                        # UVPackmaster packs in the background: leave this object in Edit Mode
+                        # with the lightmap UV active and stop here.
+                        background = obj
+                        state["keep"] = True
+                        done.append(obj)
+                        break
                 bpy.ops.object.mode_set(mode='OBJECT')
 
                 if self.keep_active_uv and 0 <= prev_active < len(me.uv_layers) and prev_active != index:
                     me.uv_layers.active_index = prev_active
                 done.append(obj)
+
+        if background is not None:
+            rest = len(meshes) - len(done) - len(skipped)
+            msg = "UVPackmaster is packing in the background"
+            if rest:
+                msg += f"; {rest} object(s) not processed, run them one at a time"
+            self.report({'WARNING'} if rest else {'INFO'}, msg)
+            return {'FINISHED'}
 
         if self.keep_edit and done:
             context.view_layer.objects.active = done[0]
