@@ -1,4 +1,4 @@
-"""Headless tests for UV Tools. Run with the `bpy` Python module (pip install bpy==<blender version>):
+"""Headless tests for UV Tools and Batch FBX Export. Run with the `bpy` Python module (pip install bpy==<blender version>):
 
     python -m pytest tests
 """
@@ -13,13 +13,16 @@ import pytest
 from mathutils import Matrix, Vector
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import batch_fbx_export  # noqa: E402
 import uv_tools  # noqa: E402
 
 
 @pytest.fixture(scope="session", autouse=True)
 def addon():
     uv_tools.register()
+    batch_fbx_export.register()
     yield
+    batch_fbx_export.unregister()
     uv_tools.unregister()
 
 
@@ -258,3 +261,8 @@ def test_fbx_export_uses_sidebar_path():
         bpy.context.scene.pea_batch_export_path = d
         assert bpy.ops.pea.batch_export(selforigin=True) == {'FINISHED'}
         assert os.listdir(d) == ["Box.fbx"]
+
+
+def test_panel_labels_show_version():
+    assert bpy.types.UVTOOLS_PT_uv.bl_label == f"UV Tools {uv_tools.VERSION}"
+    assert bpy.types.BATCHFBX_PT_export.bl_label == f"Batch FBX Export {batch_fbx_export.VERSION}"

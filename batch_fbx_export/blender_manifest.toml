@@ -1,0 +1,21 @@
+schema_version = "1.0.0"
+
+id = "batch_fbx_export"
+version = "2.0.5"
+name = "Batch FBX Export"
+tagline = "Export each selected object to its own FBX file"
+maintainer = "Tomasz Muszynski"
+type = "add-on"
+website = "https://github.com/muchasty/UV-Tools"
+tags = ["Import-Export"]
+
+blender_version_min = "5.0.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = [
+  "2018-2026 Tomasz Muszynski",
+  "Patrick Jezek",
+]
+
+[permissions]
+files = "Write FBX files to the chosen export folder"

@@ -1,13 +1,13 @@
 schema_version = "1.0.0"
 
 id = "uv_tools"
-version = "2.0.4"
+version = "2.0.5"
 name = "UV Tools"
-tagline = "Lightmap UVs, real-world box mapping, UV scale equalizing and batch FBX export"
+tagline = "Lightmap UVs, real-world box mapping and UV scale equalizing"
 maintainer = "Tomasz Muszynski"
 type = "add-on"
 website = "https://github.com/muchasty/UV-Tools"
-tags = ["UV", "Import-Export"]
+tags = ["UV"]
 
 blender_version_min = "5.0.0"
 
@@ -16,5 +16,4 @@ copyright = [
   "2018-2026 Tomasz Muszynski",
   "2014-2015 Jakub Uhlik",
   "Alexander Milovsky",
-  "Patrick Jezek",
 ]

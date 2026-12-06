@@ -1,6 +1,11 @@
-# UV Tools for Blender
+# UV Tools and Batch FBX Export for Blender
 
-Four tools in one Blender extension (Blender 5.0 or newer):
+Two Blender extensions (Blender 5.0 or newer), installed separately:
+
+- **UV Tools**: Lightmap Auto UV, Sure UVW Map, UV Equalize.
+- **Batch FBX Export**.
+
+The version number is shown in the panel names (e.g. *UV Tools 2.0.5*), so an old copy is easy to spot.
 
 | Tool | What it does |
 |---|---|
@@ -13,8 +18,9 @@ Every tool opens a settings dialog first and runs when you press **Enter** (or t
 
 ## Install
 
-1. Download `uv_tools-<version>.zip` from [Releases](https://github.com/muchasty/UV-Tools/releases).
+1. Download `uv_tools-<version>.zip` and/or `batch_fbx_export-<version>.zip` from [Releases](https://github.com/muchasty/UV-Tools/releases).
 2. In Blender, open **Edit > Preferences > Get Extensions**, then **⌄ > Install from Disk…**, and pick the zip.
+3. Disable or remove the old single-file add-ons (*Lightmap Auto UV*, *Sure UVW Map*, *UV Equalize*, *Batch FBX exporter*). They use the same command names, so they must not be enabled together with the new ones.
 
 The tools are in:
 
@@ -76,11 +82,12 @@ The tests run headless with the `bpy` module:
 ```bash
 pip install bpy==5.2.* pytest
 python -m pytest tests
-python tools/build.py        # -> dist/uv_tools-<version>.zip
+python tools/build.py        # -> dist/uv_tools-<version>.zip, dist/batch_fbx_export-<version>.zip
 ```
 
 ## Authors and license
 
-Tomasz Muszyński, Jakub Uhlik, Alexander Milovsky, Patrick Jezek.
+- UV Tools: Tomasz Muszyński, Jakub Uhlik, Alexander Milovsky.
+- Batch FBX Export: Tomasz Muszyński, Patrick Jezek.
 
 GPL-3.0-or-later (see [LICENSE](LICENSE)). UV Equalize is based on code released under GPL-2.0-or-later.

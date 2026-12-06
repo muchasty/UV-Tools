@@ -9,7 +9,24 @@ import bpy
 from bpy.props import BoolProperty, EnumProperty, StringProperty
 from mathutils import Matrix
 
-from .utils import recall, remember
+
+
+def recall(op, context, key):
+    """Load the last used operator settings stored in the scene (if any)."""
+    data = context.scene.get(key)
+    if not data:
+        return
+    for name, value in data.items():
+        if name in op.bl_rna.properties:
+            try:
+                setattr(op, name, value)
+            except (TypeError, ValueError):
+                pass
+
+
+def remember(op, context, key, names):
+    """Store operator settings in the scene so they survive saving the .blend."""
+    context.scene[key] = {n: getattr(op, n) for n in names}
 
 SETTINGS_KEY = "uv_tools_fbx"
 SETTINGS = ("apply_transform", "meshes_only", "axis_forward", "axis_up", "smoothing")
@@ -79,7 +96,7 @@ def export_objects(context, objs, directory, origin, apply_transform, axis_forwa
     return written
 
 
-class UVTOOLS_OT_batch_fbx_export(bpy.types.Operator):
+class PEA_OT_batch_export(bpy.types.Operator):
     """Export every selected object to its own FBX file (the scene is not modified)"""
 
     bl_idname = "pea.batch_export"  # old name kept: quick favorites / keymaps
@@ -156,7 +173,7 @@ class UVTOOLS_OT_batch_fbx_export(bpy.types.Operator):
         return {'FINISHED'}
 
 
-classes = (UVTOOLS_OT_batch_fbx_export,)
+classes = (PEA_OT_batch_export,)
 
 
 def register_props():
