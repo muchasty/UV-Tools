@@ -5,7 +5,7 @@ Two Blender extensions (Blender 5.0 or newer), installed separately:
 - **UV Tools**: Lightmap Auto UV, Sure UVW Map, UV Equalize.
 - **Batch FBX Export**.
 
-The version number is shown in the panel names (e.g. *UV Tools 2.0.5*), so an old copy is easy to spot.
+The version number is shown in the panel names (e.g. *UV Tools 2.1.0*), so an old copy is easy to spot.
 
 | Tool | What it does |
 |---|---|

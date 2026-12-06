@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "batch_fbx_export"
-version = "2.0.7"
+version = "2.1.0"
 name = "Batch FBX Export"
 tagline = "Export each selected object to its own FBX file"
 maintainer = "Tomasz Muszynski"
