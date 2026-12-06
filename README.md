@@ -29,8 +29,8 @@ The tools are in:
 
 - **Lightmap Resolution / Margin [px]**: the margin is computed for the given resolution (e.g. 4 px at 256).
 - **Packing** offers four packers:
-  - *Smart UV Project*: uses the unwrap's own packing.
-  - *Blender Packer*: concave island shapes.
+  - *Smart UV Project* (default, fastest): uses the unwrap's own packing.
+  - *Blender Packer*: repacks by bounding boxes.
   - *Lightmap Pack*: Blender's one-box-per-face packer.
   - *UVPackmaster*: uses the add-on if it is installed. Otherwise the Blender Packer is used.
 - **Replace Existing Lightmap UV**: reuses the UV map with the same name, so the UV channel order does not change.

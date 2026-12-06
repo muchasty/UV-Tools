@@ -51,11 +51,11 @@ class UVTOOLS_OT_lightmap_auto_uv(bpy.types.Operator):
         name="Packing",
         items=(
             ('SMART', "Smart UV Project", "Use the packing of Smart UV Project only"),
-            ('BLENDER', "Blender Packer", "Repack with Blender's island packer (concave shapes)"),
+            ('BLENDER', "Blender Packer", "Repack with Blender's island packer (bounding boxes, fast)"),
             ('LIGHTMAP', "Lightmap Pack", "Repack with Blender's Lightmap Pack (one box per face)"),
             ('UVPM', "UVPackmaster", "Repack with the UVPackmaster add-on (if installed)"),
         ),
-        default='BLENDER',
+        default='SMART',
     )
     correct_aspect: BoolProperty(name="Correct Aspect Ratio", default=True)
     replace: BoolProperty(name="Replace Existing Lightmap UV",
@@ -131,7 +131,7 @@ class UVTOOLS_OT_lightmap_auto_uv(bpy.types.Operator):
                 if packer == 'BLENDER':
                     bpy.ops.uv.pack_islands(udim_source='CLOSEST_UDIM', rotate=True, rotate_method='ANY',
                                             scale=True, margin_method='FRACTION', margin=margin,
-                                            shape_method='CONCAVE')
+                                            shape_method='AABB')
                 elif packer == 'LIGHTMAP':
                     bpy.ops.uv.lightmap_pack(PREF_CONTEXT='ALL_FACES', PREF_PACK_IN_ONE=True,
                                              PREF_NEW_UVLAYER=False, PREF_BOX_DIV=48,
