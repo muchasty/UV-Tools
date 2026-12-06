@@ -266,3 +266,28 @@ def test_fbx_export_uses_sidebar_path():
 def test_panel_labels_show_version():
     assert bpy.types.UVTOOLS_PT_uv.bl_label == f"UV Tools {uv_tools.VERSION}"
     assert bpy.types.BATCHFBX_PT_export.bl_label == f"Batch FBX Export {batch_fbx_export.VERSION}"
+
+
+class RECALLTEST_OT_probe(bpy.types.Operator):
+    """Calls recall() like the dialogs do in invoke (execute runs headless)."""
+    bl_idname = "recalltest.probe"
+    bl_label = "Recall probe"
+    packer: bpy.props.EnumProperty(items=(('SMART', "", ""), ('UVPM', "", "")), default='SMART')
+    size: bpy.props.FloatProperty(default=1.0)
+
+    def execute(self, context):
+        from uv_tools.utils import recall
+        recall(self, context, "recalltest")
+        context.scene["recalltest_out"] = {"packer": self.packer, "size": self.size}
+        return {'FINISHED'}
+
+
+def test_recall_loads_stored_settings():
+    bpy.utils.register_class(RECALLTEST_OT_probe)
+    try:
+        bpy.context.scene["recalltest"] = {"packer": "UVPM", "size": 2.5, "unknown": 1}
+        bpy.ops.recalltest.probe()
+        out = bpy.context.scene["recalltest_out"]
+        assert out["packer"] == "UVPM" and out["size"] == pytest.approx(2.5)
+    finally:
+        bpy.utils.unregister_class(RECALLTEST_OT_probe)

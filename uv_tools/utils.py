@@ -52,8 +52,9 @@ def recall(op, context, key):
     data = context.scene.get(key)
     if not data:
         return
+    props = op.properties.bl_rna.properties  # the operator's own properties (not op.bl_rna)
     for name, value in data.items():
-        if name in op.bl_rna.properties:
+        if name in props:
             try:
                 setattr(op, name, value)
             except (TypeError, ValueError):
