@@ -24,21 +24,12 @@ def packmaster_version():
     return 0
 
 
-def pack_with_packmaster(context, ver, resolution, margin_px):
-    """Pack the current UV selection with UVPackmaster (pixel margin).
+def pack_with_packmaster(ver):
+    """Pack the current UV selection with UVPackmaster, using its own panel settings.
 
     Returns the operator result: {'FINISHED'} when packing is done, or
     {'RUNNING_MODAL'} when UVPackmaster keeps working in the background.
     """
-    props = getattr(context.scene, f"uvpm{ver}_props", None)
-    if props is not None:
-        for name, value in (("margin", 0.0), ("pixel_margin_enable", True),
-                            ("pixel_margin_tex_size", resolution), ("pixel_margin", margin_px)):
-            if hasattr(props, name):
-                try:
-                    setattr(props, name, value)
-                except (TypeError, ValueError, AttributeError):
-                    pass
     ops = getattr(bpy.ops, f"uvpackmaster{ver}")
     if ver >= 4:
         # pack_op_type '0' = Pack (selected islands only); mode as in the UVPM "Single Tile" panel
@@ -100,8 +91,12 @@ class UVTOOLS_OT_lightmap_auto_uv(bpy.types.Operator):
         lay.prop(self, "packer")
         if self.packer == 'UVPM':
             ver = packmaster_version()
-            lay.label(text=f"UVPackmaster {ver} detected" if ver else "UVPackmaster is not installed: Blender Packer will be used",
-                      icon='INFO' if ver else 'ERROR')
+            if ver:
+                col = lay.column(align=True)
+                col.label(text=f"UVPackmaster {ver} detected", icon='INFO')
+                col.label(text="Packing margin: set it in the UVPackmaster panel")
+            else:
+                lay.label(text="UVPackmaster is not installed: Blender Packer will be used", icon='ERROR')
         lay.prop(self, "correct_aspect")
         lay.prop(self, "replace")
         lay.prop(self, "keep_active_uv")
@@ -154,7 +149,7 @@ class UVTOOLS_OT_lightmap_auto_uv(bpy.types.Operator):
                                              PREF_MARGIN_DIV=max(margin, 0.001))
                 elif packer == 'UVPM':
                     try:
-                        result = pack_with_packmaster(context, pm_ver, self.resolution, self.margin_px)
+                        result = pack_with_packmaster(pm_ver)
                     except Exception as err:  # noqa: BLE001 - third-party add-on
                         result = set()
                         self.report({'WARNING'}, f"UVPackmaster failed ({err}), Smart UV Project packing kept")

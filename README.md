@@ -38,7 +38,7 @@ The tools are in:
   - *Smart UV Project* (default, fastest): uses the unwrap's own packing.
   - *Blender Packer*: repacks by bounding boxes.
   - *Lightmap Pack*: Blender's one-box-per-face packer.
-  - *UVPackmaster*: uses the add-on (version 3 or 4) if it is installed. Otherwise the Blender Packer is used.
+  - *UVPackmaster*: uses the add-on (version 3 or 4) if it is installed, with the settings from its own panel (margin included). Otherwise the Blender Packer is used. *Margin [px]* is then used only for the unwrap.
 - **Replace Existing Lightmap UV**: reuses the UV map with the same name, so the UV channel order does not change.
 - Objects that already have 8 UV maps are skipped and reported.
 
