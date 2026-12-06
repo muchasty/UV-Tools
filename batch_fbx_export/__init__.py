@@ -22,7 +22,8 @@ class BATCHFBX_PT_export(bpy.types.Panel):
     bl_category = "Export"
 
     def draw(self, context):
-        self.layout.prop(context.scene, "pea_batch_export_path")
+        self.layout.label(text="Export Path:")
+        self.layout.prop(context.scene, "pea_batch_export_path", text="")
         col = self.layout.column(align=True)
         col.operator("pea.batch_export", text="Batch Export WORLD origin", icon='WORLD').selforigin = False
         col.operator("pea.batch_export", text="Batch Export SELF origin", icon='OBJECT_DATA').selforigin = True

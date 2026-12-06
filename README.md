@@ -31,7 +31,7 @@ The tools are in:
 
 ## Lightmap Auto UV
 
-![Lightmap Auto UV](docs/images/lightmap-auto-uv.jpg)
+![Lightmap Auto UV: settings dialog and the resulting lightmap UV layout](docs/images/lightmap-auto-uv.png)
 
 - **Lightmap Resolution / Margin [px]**: the margin is computed for the given resolution (e.g. 4 px at 256).
 - **Packing** offers four packers:
@@ -44,7 +44,7 @@ The tools are in:
 
 ## Sure UVW Map
 
-![Sure UVW Map](docs/images/sure-uvw-map.jpg)
+![Sure UVW Map: the same 1 m checker on a rotated wall, a 1 m cube, a non-uniformly scaled pillar and a floor](docs/images/sure-uvw-map.png)
 
 - **Tile Size [m]**: the real-world size of one UV tile. It respects the scene unit scale.
 - **World Space**: uses object scale and rotation, so 1 m stays 1 m. Turn it off for the old behaviour, which uses mesh coordinates only.
@@ -53,11 +53,15 @@ The tools are in:
 
 ## UV Equalize
 
+![UV Equalize dialog](docs/images/uv-equalize.png)
+
 - **Real-World Size**: one UV tile = *Tile Size* meters on every selected object. No reference object is needed.
 - **Active Object**: matches the UV scale of the active object (the original behaviour).
 - **Average Islands and Pack**: first equalizes islands inside each object, so the scale holds per island, not only on average.
 
 ## Batch FBX Export
+
+![Batch FBX Export: Sidebar panel and export dialog](docs/images/batch-fbx-export.png)
 
 - **Export Path** is set in the Sidebar (Export tab) and in the dialog; both show the same path, stored in the .blend file.
 - Two buttons: **Batch Export WORLD origin** keeps scene positions; **Batch Export SELF origin** exports every object at its own origin.
