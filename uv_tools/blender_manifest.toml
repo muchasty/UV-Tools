@@ -1,0 +1,20 @@
+schema_version = "1.0.0"
+
+id = "uv_tools"
+version = "2.0.0"
+name = "UV Tools"
+tagline = "Lightmap UVs, real-world box mapping, UV scale equalizing and batch FBX export"
+maintainer = "Tomasz Muszynski"
+type = "add-on"
+website = "https://github.com/muchasty/UV-Tools"
+tags = ["UV", "Import-Export"]
+
+blender_version_min = "5.0.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = [
+  "2018-2026 Tomasz Muszynski",
+  "2014-2015 Jakub Uhlik (UV Equalize)",
+  "Alexander Milovsky (Sure UVW Map)",
+  "Patrick Jezek (Batch FBX exporter)",
+]
